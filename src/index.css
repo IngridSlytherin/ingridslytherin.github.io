@@ -13,6 +13,8 @@
   --line-green: #00875a;
   --line-blue: #2457c5;
   --line-yellow: #e5a400;
+  --method-patch: #9a6c00;
+  color-scheme: light;
 
   --measure: 62ch;
   --gutter: clamp(20px, 5vw, 64px);
@@ -28,6 +30,35 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Dark theme: follows the system unless the visitor picked a theme with the header button. */
+:root[data-theme='dark'] {
+  --paper: #151a20;
+  --white: #1f262e;
+  --ink: #e6ebe9;
+  --muted: #a2acb4;
+  --rule: #3a434c;
+  --line-green: #1fb07b;
+  --line-blue: #5a8cf5;
+  --line-yellow: #f0b72a;
+  --method-patch: #f0b72a;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #151a20;
+    --white: #1f262e;
+    --ink: #e6ebe9;
+    --muted: #a2acb4;
+    --rule: #3a434c;
+    --line-green: #1fb07b;
+    --line-blue: #5a8cf5;
+    --line-yellow: #f0b72a;
+    --method-patch: #f0b72a;
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -139,6 +170,32 @@ code {
   list-style: none;
   font-weight: 600;
   font-size: 1rem;
+}
+
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 32px;
+}
+
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule);
+}
+
+.theme-toggle:hover {
+  text-decoration-color: currentColor;
 }
 
 .site-header nav a {
@@ -522,7 +579,7 @@ code {
 }
 
 .method-patch {
-  color: #9a6c00;
+  color: var(--method-patch);
 }
 
 .preview-diagram {

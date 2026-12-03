@@ -1,4 +1,5 @@
 import LineMap from './components/LineMap'
+import ThemeToggle from './components/ThemeToggle'
 import Work from './components/Work'
 import { contact, experience, navigation, personal, skillGroups } from './data/content'
 
@@ -13,15 +14,18 @@ export default function App() {
         <a href="#top" className="site-name">
           {personal.name}
         </a>
-        <nav aria-label="Main">
-          <ul>
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="header-tools">
+          <nav aria-label="Main">
+            <ul>
+              {navigation.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main id="main">
