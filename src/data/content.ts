@@ -102,7 +102,7 @@ export const projects: Project[] = [
     station: 'Career diagnostic',
     status: 'Live. Free, in Portuguese.',
     description:
-      'Brazilian developers upload a résumé and answer a self-assessment. The page scores the résumé against ATS and US hiring conventions, compares it with a job post, checks written English and reviews a GitHub profile, then writes an action plan. It runs entirely in the browser, with no server, sign-up or AI: every score comes from rules documented in the repository.',
+      'Brazilian developers upload a resume and answer a self-assessment. The page scores the resume against ATS and US hiring conventions, compares it with a job post, checks written English and reviews a GitHub profile, then writes an action plan. It runs entirely in the browser, with no server, sign-up or AI: every score comes from rules documented in the repository.',
     stack: ['JavaScript', 'pdf.js', 'LanguageTool API', 'GitHub API'],
     links: [
       { label: 'Open the app', url: 'https://ingridslytherin.github.io/diagnostico-carreira/' },
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     preview: {
       kind: 'image',
       src: '/images/diagnostico-carreira.png',
-      alt: 'The career diagnostic form, starting with the résumé upload step',
+      alt: 'The career diagnostic form, starting with the resume upload step',
     },
   },
   {

@@ -36,7 +36,7 @@ export default function App() {
             <p className="hero-intro">{personal.introduction}</p>
             <ul className="hero-links">
               <li>
-                <a href={personal.resume}>Résumé (PDF)</a>
+                <a href={personal.resume}>Resume (PDF)</a>
               </li>
               <li>
                 <a href={personal.github} target="_blank" rel="noreferrer">
