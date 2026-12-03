@@ -19,7 +19,7 @@ export const navigation = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export type LineId = 'products' | 'platforms' | 'tools'
+export type LineId = 'products' | 'stores' | 'platforms' | 'tools'
 
 /** A line groups projects by the kind of work. Its color is used on the map and in the list. */
 export const lines: { id: LineId; name: string; summary: string; color: string }[] = [
@@ -28,6 +28,12 @@ export const lines: { id: LineId; name: string; summary: string; color: string }
     name: 'Products people use',
     summary: 'Things that are live or that people run on their own machines.',
     color: 'var(--line-green)',
+  },
+  {
+    id: 'stores',
+    name: 'Online stores',
+    summary: 'Storefronts I designed and set up for brands that sell online.',
+    color: 'var(--line-pink)',
   },
   {
     id: 'platforms',
@@ -122,6 +128,38 @@ export const projects: Project[] = [
       kind: 'image',
       src: '/images/video-creator.png',
       alt: 'The video creator panel showing a finished Short with its title, description and tags',
+    },
+  },
+  {
+    id: 'merubb',
+    line: 'stores',
+    name: 'Merubb',
+    station: 'Merubb',
+    status: 'Live. Hair care brand.',
+    description:
+      'The online store for Merubb, a hair care brand whose product lines are inspired by places and rituals around the world. Home page, shop, product pages, an about page and contact, with the brand’s visual identity carried through every page.',
+    stack: ['Hostinger Website Builder'],
+    links: [{ label: 'Visit the store', url: 'https://merubb.com/' }],
+    preview: {
+      kind: 'image',
+      src: '/images/merubb.webp',
+      alt: 'Merubb home page with the Vêneto hair care line: shampoo, conditioner and mask',
+    },
+  },
+  {
+    id: 'selena-baby-closet',
+    line: 'stores',
+    name: 'Selena Baby Closet',
+    station: 'Selena Baby Closet',
+    status: 'Live. Children’s clothing.',
+    description:
+      'An online store for minimalist children’s clothes, from newborn to 3 years: rompers, dresses, overalls and sets. Catalogue, size chart, exchanges policy, newsletter and checkout.',
+    stack: ['Nuvemshop'],
+    links: [{ label: 'Visit the store', url: 'https://selenababycloset.lojavirtualnuvem.com.br/' }],
+    preview: {
+      kind: 'image',
+      src: '/images/selena-baby-closet.webp',
+      alt: 'Selena Baby Closet home page with a banner of children wearing a shirt and a dress',
     },
   },
   {

@@ -13,6 +13,7 @@
   --line-green: #00875a;
   --line-blue: #2457c5;
   --line-yellow: #e5a400;
+  --line-pink: #c43a6a;
   --method-patch: #9a6c00;
   color-scheme: light;
 
@@ -42,6 +43,7 @@
   --line-green: #1fb07b;
   --line-blue: #5a8cf5;
   --line-yellow: #f0b72a;
+  --line-pink: #f0729c;
   --method-patch: #f0b72a;
   color-scheme: dark;
 }
@@ -56,6 +58,7 @@
     --line-green: #1fb07b;
     --line-blue: #5a8cf5;
     --line-yellow: #f0b72a;
+    --line-pink: #f0729c;
     --method-patch: #f0b72a;
     color-scheme: dark;
   }

@@ -4,6 +4,7 @@ const HUB = { x: 210, y: 270 }
 
 const routes: Record<LineId, string> = {
   products: `M${HUB.x} ${HUB.y} V170 L130 90 H40`,
+  stores: `M${HUB.x} ${HUB.y} V420`,
   platforms: `M${HUB.x} ${HUB.y} H300 L380 350 V460`,
   tools: `M${HUB.x} ${HUB.y} L120 360 V460`,
 }
@@ -15,14 +16,16 @@ const stations: Record<string, { x: number; y: number; label: Label }> = {
   'diagnostico-carreira': { x: 160, y: 120, label: { x: 174, y: 110, anchor: 'start' } },
   'video-creator': { x: 210, y: 205, label: { x: 226, y: 210, anchor: 'start' } },
   'cptm-sp': { x: 270, y: 270, label: { x: 270, y: 250, anchor: 'middle' } },
-  'processos-api': { x: 340, y: 310, label: { x: 326, y: 333, anchor: 'end' } },
+  'processos-api': { x: 340, y: 310, label: { x: 352, y: 302, anchor: 'start' } },
   framework: { x: 380, y: 400, label: { x: 364, y: 405, anchor: 'end' } },
   ecommerce: { x: 380, y: 460, label: { x: 364, y: 465, anchor: 'end' } },
+  merubb: { x: 210, y: 345, label: { x: 194, y: 350, anchor: 'end' } },
+  'selena-baby-closet': { x: 210, y: 420, label: { x: 226, y: 425, anchor: 'start' } },
   'mini-seller': { x: 160, y: 320, label: { x: 146, y: 314, anchor: 'end' } },
   'price-scraper': { x: 120, y: 460, label: { x: 136, y: 465, anchor: 'start' } },
 }
 
-const lineOrder: LineId[] = ['products', 'platforms', 'tools']
+const lineOrder: LineId[] = ['products', 'stores', 'platforms', 'tools']
 
 export default function LineMap() {
   return (
