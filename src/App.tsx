@@ -105,6 +105,11 @@ export default function App() {
                 <a href={`mailto:${personal.email}`}>{personal.email}</a>
               </li>
               <li>
+                <a href={personal.whatsapp.url} target="_blank" rel="noreferrer">
+                  {personal.whatsapp.label}
+                </a>
+              </li>
+              <li>
                 <a href={personal.github} target="_blank" rel="noreferrer">
                   GitHub
                 </a>

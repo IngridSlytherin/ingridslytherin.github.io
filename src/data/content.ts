@@ -6,6 +6,7 @@ export const personal = {
   github: 'https://github.com/IngridSlytherin',
   linkedin: 'https://www.linkedin.com/in/ingrid-padilha/',
   email: 'ingrid_patricia.cp@hotmail.com',
+  whatsapp: { label: 'WhatsApp +55 11 95336-9820', url: 'https://wa.me/5511953369820' },
   resume: '/resume-ingrid-padilha.pdf',
   photo: '/images/profile.jpg',
   sourceRepository: 'https://github.com/IngridSlytherin/ingridslytherin.github.io',
