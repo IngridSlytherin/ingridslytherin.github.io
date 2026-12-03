@@ -1,7 +1,7 @@
 
 # Ingrid Padilha — Portfolio
 
-A single-page portfolio for Ingrid Padilha, a full-stack developer based in São Paulo, Brazil. It is built with React, TypeScript, Vite and Tailwind CSS, with static deployment to GitHub Pages.
+A single-page portfolio for Ingrid Padilha, a full-stack developer based in São Paulo, Brazil. It is built with React, TypeScript and Vite, with hand-written CSS in `src/index.css`, with static deployment to GitHub Pages.
 
 ## Requirements
 
@@ -30,19 +30,9 @@ The static production site is generated in `dist/`.
 
 Portfolio copy and project, experience and skills data live in `src/data/content.ts`.
 
-Add the following files before publishing:
+The page is drawn as a transit map: each line in `lines` is a kind of work and each project is a station on it. To add a project, add it to `projects` with its `line`, then give it a position on the map in `stations` in `src/components/LineMap.tsx`.
 
-- `public/images/profile.jpg`
-- `public/images/big-tiny-heroes.png`
-- `public/images/big-tiny-heroes-site.png` (optional website screenshot)
-- `public/images/ecommerce.png`
-- `public/images/framework.png`
-- `public/images/mini-seller.png`
-- `public/images/price-scrapper.png`
-- `public/images/og.png`
-- `public/resume-ingrid-padilha.pdf`
-
-Project cards and the profile photo have visual fallbacks if their images are unavailable. The resume button continues to point to the listed PDF path.
+A project can show a screenshot (`public/images/`), a table of endpoints or a small architecture diagram as its preview, or nothing.
 
 ## Deploy to GitHub Pages
 

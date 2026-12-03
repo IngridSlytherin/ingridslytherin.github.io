@@ -1,129 +1,215 @@
 export const personal = {
   name: 'Ingrid Padilha',
-  role: 'Full-Stack Developer',
+  role: 'Full-stack developer in São Paulo',
   introduction:
-    "I build web systems with TypeScript, React, Node.js and PHP, and I'm co-developing a live 3D browser MMORPG.",
-  location: 'São Paulo, Brazil',
+    'I build web systems with TypeScript, React, Node.js and PHP. Lately: a 3D browser MMORPG, a YouTube video generator, and a career check for developers applying to jobs abroad.',
   github: 'https://github.com/IngridSlytherin',
   linkedin: 'https://www.linkedin.com/in/ingrid-padilha/',
   email: 'ingrid_patricia.cp@hotmail.com',
   resume: '/resume-ingrid-padilha.pdf',
+  photo: '/images/profile.jpg',
   sourceRepository: 'https://github.com/IngridSlytherin/ingridslytherin.github.io',
 }
 
-export const siteCopy = {
-  navigation: [
-    { label: 'About', href: '#about' },
-    { label: 'Featured', href: '#featured' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
-  ],
-  hero: {
-    viewProjects: 'View projects',
-    github: 'GitHub',
-    linkedin: 'LinkedIn',
-    resume: 'Résumé (PDF)',
-    profileAlt: 'Portrait of Ingrid Padilha',
-    locationLabel: 'Based in',
-    menuOpen: 'Open navigation menu',
-    menuClose: 'Close navigation menu',
-    navigationLabel: 'Main navigation',
+export const navigation = [
+  { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Contact', href: '#contact' },
+]
+
+export type LineId = 'products' | 'platforms' | 'tools'
+
+/** A line groups projects by the kind of work. Its color is used on the map and in the list. */
+export const lines: { id: LineId; name: string; summary: string; color: string }[] = [
+  {
+    id: 'products',
+    name: 'Products people use',
+    summary: 'Things that are live or that people run on their own machines.',
+    color: 'var(--line-green)',
   },
-  accessibility: {
-    technologies: 'technologies',
-    projectPreview: 'project preview',
-    sitePreview: 'website preview',
-    skipToContent: 'Skip to content',
+  {
+    id: 'platforms',
+    name: 'Back-end and platforms',
+    summary: 'APIs, data and the plumbing behind business systems.',
+    color: 'var(--line-blue)',
   },
-  sections: {
-    about: 'About',
-    featured: 'Featured project',
-    projects: 'Projects',
-    experience: 'Experience',
-    skills: 'Skills',
-    contact: 'Contact',
-    selectedWork: 'Selected work',
-    selectedWorkDescription: 'A few projects I have built and contributed to.',
-    whatIBuilt: 'What I worked on',
-    stack: 'Stack',
-    code: 'Code',
-    liveDemo: 'Live demo',
-    playIt: 'Play it',
-    sourceCode: 'View source code',
-    sendEmail: 'Email',
-    profileInitials: 'Ingrid Padilha',
-    footer:
-      'Built with React, TypeScript and Tailwind CSS',
-    copyright: '© 2026 Ingrid Padilha',
+  {
+    id: 'tools',
+    name: 'Small tools',
+    summary: 'Focused apps and scripts that do one job.',
+    color: 'var(--line-yellow)',
   },
+]
+
+type Link = { label: string; url: string }
+
+export type Preview =
+  | { kind: 'image'; src: string; alt: string; fit?: 'cover' | 'contain' }
+  | { kind: 'endpoints'; rows: [string, string, string][] }
+  | { kind: 'diagram'; rows: string[][] }
+
+export type Project = {
+  id: string
+  line: LineId
+  name: string
+  /** Short name used on the map. */
+  station: string
+  status: string
+  description: string
+  contributions?: string[]
+  stack: string[]
+  links: Link[]
+  preview?: Preview
 }
 
-export const featuredProject = {
-  name: 'Big Tiny Heroes',
-  status: 'Live · side project',
-  description:
-    "A live 3D browser MMORPG with a server-authoritative real-time multiplayer backend. Two-developer team, TypeScript monorepo with about 113k lines of code and 135 test files. I've shipped 214 commits so far.",
-  contributions: [
-    'Gameplay systems: stamina, hero death and revive, mob combat effects, quest tracker',
-    'Physics and collision with Rapier 3D',
-    'Custom GLSL vertex shader for animated cloth on flags and banners (Three.js)',
-    'Music, ambience and SFX system with spatial zones and crossfades',
-    'Tested procedural map generators and multi-chapter quest chains',
-    'Admin moderation tools, in-game bug reports to GitHub Issues and AI-translated chat announcements',
-  ],
-  technologies: [
-    'TypeScript',
-    'React 19',
-    'Three.js',
-    'Rapier',
-    'Node.js',
-    'Fastify',
-    'Colyseus',
-    'Redis',
-    'SQLite',
-    'Docker',
-    'Playwright',
-    'Stripe',
-  ],
-  url: 'https://bigtinyheroes.com/',
-  logo: '/images/big-tiny-heroes.png',
-  siteImage: '/images/big-tiny-heroes-site.png',
-}
-
-export const projects = [
+export const projects: Project[] = [
   {
-    name: 'White-Label E-commerce',
-    image: '/images/ecommerce.png',
+    id: 'big-tiny-heroes',
+    line: 'products',
+    name: 'Big Tiny Heroes',
+    station: 'Big Tiny Heroes',
+    status: 'Live. Side project with one other developer.',
     description:
-      'Configurable online store with a setup wizard, storefront, cart, sandbox checkout (Stripe, Mercado Pago, PayPal) and admin dashboard.',
-    technologies: ['Next.js', 'NestJS', 'PostgreSQL', 'Tailwind CSS'],
-    codeUrl: 'https://github.com/IngridSlytherin/ecommerce',
+      'A 3D MMORPG that runs in the browser, with a server-authoritative multiplayer back end. The TypeScript monorepo is about 113k lines with 135 test files; 214 of the commits are mine.',
+    contributions: [
+      'Stamina, hero death and revive, mob combat effects and the quest tracker',
+      'Physics and collision with Rapier 3D',
+      'A GLSL vertex shader that animates cloth on flags and banners',
+      'Music, ambience and sound effects with spatial zones and crossfades',
+      'Procedural map generators and multi-chapter quest chains, with tests',
+      'Moderation tools, in-game bug reports sent to GitHub Issues, and translated chat announcements',
+    ],
+    stack: ['TypeScript', 'React 19', 'Three.js', 'Rapier', 'Fastify', 'Colyseus', 'Redis', 'SQLite', 'Docker', 'Playwright', 'Stripe'],
+    links: [{ label: 'Play it', url: 'https://bigtinyheroes.com/' }],
+    preview: {
+      kind: 'image',
+      src: '/images/big-tiny-heroes-site.png',
+      alt: 'Big Tiny Heroes home page with the game logo and an Enter the game button',
+    },
   },
   {
-    name: 'Corporate Data Framework',
-    image: '/images/framework.png',
+    id: 'diagnostico-carreira',
+    line: 'products',
+    name: 'Career diagnostic for remote jobs abroad',
+    station: 'Career diagnostic',
+    status: 'Live. Free, in Portuguese.',
     description:
-      'Full-stack base for internal business systems with multi-tenancy, role-based access control, audit log, dashboard and automated tests.',
-    technologies: ['React', 'NestJS', 'Prisma', 'PostgreSQL', 'Redis'],
-    codeUrl: 'https://github.com/IngridSlytherin/framework',
+      'Brazilian developers upload a résumé and answer a self-assessment. The page scores the résumé against ATS and US hiring conventions, compares it with a job post, checks written English and reviews a GitHub profile, then writes an action plan. It runs entirely in the browser, with no server, sign-up or AI: every score comes from rules documented in the repository.',
+    stack: ['JavaScript', 'pdf.js', 'LanguageTool API', 'GitHub API'],
+    links: [
+      { label: 'Open the app', url: 'https://ingridslytherin.github.io/diagnostico-carreira/' },
+      { label: 'Source code', url: 'https://github.com/IngridSlytherin/diagnostico-carreira' },
+    ],
+    preview: {
+      kind: 'image',
+      src: '/images/diagnostico-carreira.png',
+      alt: 'The career diagnostic form, starting with the résumé upload step',
+    },
   },
   {
-    name: 'Mini Seller Console',
-    image: '/images/mini-seller.png',
-    description: 'Lead triage and conversion app with a responsive layout.',
-    technologies: ['React', 'Tailwind CSS', 'Vite'],
-    codeUrl: 'https://github.com/IngridSlytherin/mini-seller',
-    demoUrl: 'https://ingridslytherin.github.io/mini-seller',
+    id: 'video-creator',
+    line: 'products',
+    name: 'Video creator',
+    station: 'Video creator',
+    status: 'Runs on your own computer.',
+    description:
+      'A free YouTube video generator driven by Claude Code. Give it a channel, a niche and a language; it finds trending topics, writes the script, records a neural voice-over, pulls stock footage, edits with captions and hands back the video with title, description, tags and thumbnail. It also cuts Shorts from long videos, using Whisper locally to find the best moments.',
+    stack: ['Python', 'Claude Code', 'Whisper', 'Manim', 'Pexels API'],
+    links: [{ label: 'Source code', url: 'https://github.com/IngridSlytherin/video-creator' }],
+    preview: {
+      kind: 'image',
+      src: '/images/video-creator.png',
+      alt: 'The video creator panel showing a finished Short with its title, description and tags',
+    },
   },
   {
-    name: 'Smartphone Trade-in Price Scraper',
-    image: '/images/price-scrapper.png',
+    id: 'cptm-sp',
+    line: 'platforms',
+    name: 'São Paulo rail status',
+    station: 'SP rail status',
+    status: 'MVP. Independent, unofficial.',
     description:
-      'Headless Selenium bot that collects trade-in quotes for used smartphones across 3 condition scenarios and loads them into MySQL.',
-    technologies: ['Python', 'Selenium', 'MySQL'],
-    codeUrl: 'https://github.com/IngridSlytherin/price_scrapper',
+      'A status board for the metro and train lines of São Paulo. A NestJS API collects line states through a pluggable provider, stores only meaningful changes in PostgreSQL, keeps collection metadata in Redis and keeps serving if the cache goes down. Next.js shows the board and each line’s history.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Redis', 'Prisma', 'Docker', 'Nginx'],
+    links: [{ label: 'Source code', url: 'https://github.com/IngridSlytherin/cptm-sp' }],
+    preview: {
+      kind: 'diagram',
+      rows: [['Nginx'], ['Next.js', 'NestJS'], ['PostgreSQL', 'Redis']],
+    },
+  },
+  {
+    id: 'processos-api',
+    line: 'platforms',
+    name: 'Court cases API',
+    station: 'Court cases API',
+    status: 'Study project in Java.',
+    description:
+      'A REST API for court cases and their filings, written to learn the Java ecosystem. Spring Boot 3 with JPA and Flyway migrations, Bean Validation, global error handling with ProblemDetail, unit tests with JUnit 5 and Mockito, integration tests with MockMvc, Docker Compose and CI.',
+    stack: ['Java 17', 'Spring Boot 3', 'JPA', 'Flyway', 'PostgreSQL', 'JUnit 5', 'Docker'],
+    links: [{ label: 'Source code', url: 'https://github.com/IngridSlytherin/processos-api' }],
+    preview: {
+      kind: 'endpoints',
+      rows: [
+        ['GET', '/processos', 'List cases'],
+        ['GET', '/processos/{id}', 'One case with filings'],
+        ['POST', '/processos', 'Register a case'],
+        ['POST', '/processos/{id}/movimentacoes', 'Add a filing'],
+        ['PATCH', '/processos/{id}/arquivar', 'Archive a case'],
+      ],
+    },
+  },
+  {
+    id: 'framework',
+    line: 'platforms',
+    name: 'Corporate data framework',
+    station: 'Data framework',
+    status: 'Open source.',
+    description:
+      'A full-stack base for internal business systems, with multi-tenancy, role-based access control, an audit log, a dashboard and automated tests.',
+    stack: ['React', 'NestJS', 'Prisma', 'PostgreSQL', 'Redis'],
+    links: [{ label: 'Source code', url: 'https://github.com/IngridSlytherin/framework' }],
+  },
+  {
+    id: 'ecommerce',
+    line: 'platforms',
+    name: 'White-label e-commerce',
+    station: 'E-commerce',
+    status: 'Open source.',
+    description:
+      'A configurable online store with a setup wizard, storefront, cart, sandbox checkout with Stripe, Mercado Pago and PayPal, and an admin dashboard.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Tailwind CSS'],
+    links: [{ label: 'Source code', url: 'https://github.com/IngridSlytherin/ecommerce' }],
+  },
+  {
+    id: 'mini-seller',
+    line: 'tools',
+    name: 'Mini Seller console',
+    station: 'Mini Seller',
+    status: 'Live demo.',
+    description: 'Triage leads, filter and sort them, and turn the good ones into opportunities.',
+    stack: ['React', 'Tailwind CSS', 'Vite'],
+    links: [
+      { label: 'Open the demo', url: 'https://ingridslytherin.github.io/mini-seller' },
+      { label: 'Source code', url: 'https://github.com/IngridSlytherin/mini-seller' },
+    ],
+    preview: {
+      kind: 'image',
+      src: '/images/mini-seller.png',
+      alt: 'Mini Seller console with a table of leads, their scores and status',
+      fit: 'contain',
+    },
+  },
+  {
+    id: 'price-scraper',
+    line: 'tools',
+    name: 'Phone trade-in price scraper',
+    station: 'Price scraper',
+    status: 'Open source.',
+    description:
+      'A headless Selenium bot that collects trade-in quotes for used smartphones in three condition scenarios and loads them into MySQL.',
+    stack: ['Python', 'Selenium', 'MySQL'],
+    links: [{ label: 'Source code', url: 'https://github.com/IngridSlytherin/price_scrapper' }],
   },
 ]
 
@@ -131,53 +217,33 @@ export const experience = [
   {
     role: 'Web Developer',
     company: 'Fhits',
-    dates: 'Oct 2025 – Present',
+    dates: 'Oct 2025 to now',
     description:
-      'Maintain and extend internal systems in PHP, JavaScript and MySQL; integrations with the Meta API and the ChatGPT API.',
+      'Maintain and extend internal systems in PHP, JavaScript and MySQL, with Meta API and ChatGPT API integrations.',
   },
   {
     role: 'Junior Web Developer',
     company: 'Ecoassist',
-    dates: 'May 2025 – Oct 2025',
-    description:
-      'Maintained a legacy CRM (PHP, JavaScript, jQuery) using GitLab, Docker, SSH and WSL.',
+    dates: 'May to Oct 2025',
+    description: 'Maintained a legacy CRM in PHP, JavaScript and jQuery, working with GitLab, Docker, SSH and WSL.',
   },
   {
     role: 'Junior Systems Analyst',
     company: 'Fhits',
-    dates: 'May 2022 – Jun 2024',
+    dates: 'May 2022 to Jun 2024',
     description:
-      'Front-end and back-end development in PHP, JavaScript and Ajax; Meta API and ChatGPT API integrations.',
+      'Front-end and back-end work in PHP, JavaScript and Ajax, including Meta API and ChatGPT API integrations.',
   },
 ]
 
 export const skillGroups = [
-  {
-    name: 'Languages',
-    skills: ['TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML', 'CSS', 'GLSL', 'Python'],
-  },
-  {
-    name: 'Front-end',
-    skills: ['React', 'Next.js', 'Angular', 'Three.js', 'Tailwind CSS', 'Material UI'],
-  },
-  {
-    name: 'Back-end',
-    skills: ['Node.js', 'NestJS', 'Fastify', 'Colyseus', 'PHP'],
-  },
-  {
-    name: 'Data',
-    skills: ['MySQL', 'PostgreSQL', 'Redis', 'SQLite', 'Prisma'],
-  },
-  {
-    name: 'Tools',
-    skills: ['Docker', 'Git', 'GitLab', 'GitHub Actions', 'Linux', 'Playwright', 'Jest', 'Vitest'],
-  },
+  { name: 'Languages', skills: ['TypeScript', 'JavaScript', 'PHP', 'Python', 'Java', 'SQL', 'GLSL', 'HTML', 'CSS'] },
+  { name: 'Front end', skills: ['React', 'Next.js', 'Angular', 'Three.js', 'Tailwind CSS', 'Material UI'] },
+  { name: 'Back end', skills: ['Node.js', 'NestJS', 'Fastify', 'Colyseus', 'Spring Boot', 'PHP'] },
+  { name: 'Data', skills: ['PostgreSQL', 'MySQL', 'Redis', 'SQLite', 'Prisma', 'Flyway'] },
+  { name: 'Tools', skills: ['Docker', 'Git', 'GitHub Actions', 'GitLab', 'Linux', 'Playwright', 'Jest', 'Vitest', 'JUnit'] },
 ]
 
 export const contact = {
-  message:
-    'Open to remote opportunities. The fastest way to reach me is LinkedIn.',
-  linkedin: personal.linkedin,
-  github: personal.github,
-  email: `mailto:${personal.email}`,
+  message: 'I’m open to remote roles. LinkedIn is the fastest way to reach me.',
 }
