@@ -8,6 +8,7 @@ export const personal = {
   email: 'ingrid_patricia.cp@hotmail.com',
   whatsapp: { label: 'WhatsApp +55 11 95336-9820', url: 'https://wa.me/5511953369820' },
   resume: '/resume-ingrid-padilha.pdf',
+  resumePortuguese: '/curriculo-ingrid-padilha.pdf',
   englishCertificate: { label: 'English B2 (EF SET)', url: 'https://cert.efset.org/y9nvCs' },
   photo: '/images/profile.jpg',
   sourceRepository: 'https://github.com/IngridSlytherin/ingridslytherin.github.io',

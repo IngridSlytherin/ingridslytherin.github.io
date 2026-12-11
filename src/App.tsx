@@ -39,6 +39,11 @@ export default function App() {
                 <a href={personal.resume}>Resume (PDF)</a>
               </li>
               <li>
+                <a href={personal.resumePortuguese} hrefLang="pt-BR" lang="pt-BR">
+                  Currículo (PT)
+                </a>
+              </li>
+              <li>
                 <a href={personal.englishCertificate.url} target="_blank" rel="noreferrer">
                   {personal.englishCertificate.label}
                 </a>
