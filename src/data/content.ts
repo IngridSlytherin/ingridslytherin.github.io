@@ -8,6 +8,7 @@ export const personal = {
   email: 'ingrid_patricia.cp@hotmail.com',
   whatsapp: { label: 'WhatsApp +55 11 95336-9820', url: 'https://wa.me/5511953369820' },
   resume: '/resume-ingrid-padilha.pdf',
+  englishCertificate: { label: 'English B2 (EF SET)', url: 'https://cert.efset.org/y9nvCs' },
   photo: '/images/profile.jpg',
   sourceRepository: 'https://github.com/IngridSlytherin/ingridslytherin.github.io',
 }
@@ -281,6 +282,7 @@ export const skillGroups = [
   { name: 'Back end', skills: ['Node.js', 'NestJS', 'Fastify', 'Colyseus', 'Spring Boot', 'PHP'] },
   { name: 'Data', skills: ['PostgreSQL', 'MySQL', 'Redis', 'SQLite', 'Prisma', 'Flyway'] },
   { name: 'Tools', skills: ['Docker', 'Git', 'GitHub Actions', 'GitLab', 'Linux', 'Playwright', 'Jest', 'Vitest', 'JUnit'] },
+  { name: 'Spoken languages', skills: ['Portuguese (native)', 'English (B2 Upper Intermediate, EF SET 60/100)'] },
 ]
 
 export const contact = {
